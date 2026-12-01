@@ -14,7 +14,7 @@ const config: Config = {
 
   future: {
     v4: true,
-    experimental_faster: {
+    faster: {
       ssgWorkerThreads: true,
     },
   },
@@ -24,7 +24,18 @@ const config: Config = {
   projectName: "aurora-docs",
 
   onBrokenLinks: "throw",
-  onBrokenMarkdownLinks: "throw",
+
+  markdown: {
+    // `future.v4` disables MDX1 compat by default since 3.10; keep the previous behavior
+    mdx1Compat: {
+      comments: true,
+      admonitions: true,
+      headingIds: true,
+    },
+    hooks: {
+      onBrokenMarkdownLinks: "throw",
+    },
+  },
 
   i18n: {
     defaultLocale: "en",
