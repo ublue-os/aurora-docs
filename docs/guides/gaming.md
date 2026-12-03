@@ -90,7 +90,7 @@ Just launch `ujust check-anticheat` and the recipe will probe your machine and s
 
 ![check-anticheat recipe](/img/software/check-anticheat.png)
 
-If the check mentions you have missing kernel arguments, you can run `ujust check-anticheat --set-kargs to automatically set the required arguments. If you want to remove them, run `ujust check-anticheat --unset-kargs`.
+If the check mentions you have missing kernel arguments, you can run `ujust check-anticheat --set-kargs` to automatically set the required arguments. If you want to remove them, run `ujust check-anticheat --unset-kargs`.
 
 #### Using Flatpak game stores
 
