@@ -108,7 +108,7 @@ If you want to run Epics games through the unofficial Epic Games Launcher flatpa
 
 **To revert:**
 
-1. Run sudo easyanticheat_eos_setup uninstall standalone
+1. Run sudo ./easyanticheat_eos_setup uninstall standalone
 
 ### Official AppImage
 
