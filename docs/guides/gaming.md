@@ -78,15 +78,41 @@ When using both Steam and Lutris:
    - Epic Games Store titles
    - Amazon Games
 
-## Epic EACv2 requirements
+## Anti-Cheat Support
 
-Epic Games has recently [released](https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2) a new article about their upcoming EACv2 (Easy Anti-Cheat version 2), which would also have native support for Linux. Linux support would also require some extra features to be enabled in the kernel.
+### Epic Games EACv2
+
+Epic Games has recently [released](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) EACv2 support for Linux, which now allows you to play Fortnite and in the future other possible EACv2 games on Linux. However, there are some requirements that need to be met for EACv2 to work properly.
 
 Thanks to a Bazzite contributor [tapoxi](https://github.com/tedohayer), who created an easy ujust recipe to check your system for the required EACv2 requirements.
 
 Just launch `ujust check-anticheat` and the recipe will probe your machine and settings and tell you possible issues or settings that need to be changed.
 
 ![check-anticheat recipe](/img/software/check-anticheat.png)
+
+If the check mentions you have missing kernel arguments, you can run `ujust check-anticheat --set-kargs to automatically set the required arguments. If you want to remove them, run `ujust check-anticheat --unset-kargs`.
+
+#### Using Flatpak game stores
+
+If you want to run Epics games through the unofficial Epic Games Launcher flatpak, or with Heroic Games Launcher, there is few extra steps needed. We recommend Heroic Games Launcher as it works (currently) much better than the unofficial Epic Games Launcher flatpak.
+
+**To enable:**
+
+1. Download the EAC Linux service.
+
+2. Open a new terminal in the location where you downloaded it
+
+3. Run chmod +x easyanticheat_eos_setup
+
+4. Run sudo ./easyanticheat_eos_setup install standalone
+
+**To revert:**
+
+1. Run sudo ./easyanticheat_eos_setup uninstall standalone
+
+### Official AppImage
+
+Epic also provides an official AppImage for Linux. The AppImage only needs you to setup the kernel kargs and you can install it through Gear Lever for example and then just run it.
 
 ## Troubleshooting Common Issues
 
