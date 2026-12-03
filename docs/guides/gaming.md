@@ -112,7 +112,7 @@ If you want to run Epics games through the unofficial Epic Games Launcher flatpa
 
 ### Official AppImage
 
-Epic also provides an official AppImage for Linux. The AppImage doesn't need any extra steps and you can install it through Gear Lever for example and then just run it.
+Epic also provides an official AppImage for Linux. The AppImage only needs you to setup the kernel kargs and you can install it through Gear Lever for example and then just run it.
 
 ## Troubleshooting Common Issues
 
