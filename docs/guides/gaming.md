@@ -93,6 +93,7 @@ Just launch `ujust check-anticheat` and the recipe will probe your machine and s
 If the check mentions you have missing kernel arguments, you can run `ujust check-anticheat --set-kargs to automatically set the required arguments. If you want to remove them, run `ujust check-anticheat --unset-kargs`.
 
 #### Using Flatpak game stores
+
 If you want to run Epics games through the unofficial Epic Games Launcher flatpak, or with Heroic Games Launcher, there is few extra steps needed. We recommend Heroic Games Launcher as it works (currently) much better than the unofficial Epic Games Launcher flatpak.
 
 **To enable:**
@@ -110,6 +111,7 @@ If you want to run Epics games through the unofficial Epic Games Launcher flatpa
 1. Run sudo easyanticheat_eos_setup uninstall standalone
 
 ### Official AppImage
+
 Epic also provides an official AppImage for Linux. The AppImage doesn't need any extra steps and you can install it through Gear Lever for example and then just run it.
 
 ## Troubleshooting Common Issues
