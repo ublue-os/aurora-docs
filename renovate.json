@@ -5,9 +5,14 @@
     ":automergeMinor",
     ":maintainLockFilesWeekly"
   ],
-  "dependencyDashboard": true,
-  "dependencyDashboardTitle": "Renovate Dashboard 🤖",
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "Renovate Dashboard 🤖"
+  },
   "rebaseWhen": "conflicted",
+  "statusCheckNames": {
+    "minimumReleaseAge": null
+  },
   "packageRules": [
     {
       "description": "Automerge non-major updates",
