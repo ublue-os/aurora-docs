@@ -8,6 +8,9 @@
   "dependencyDashboard": true,
   "dependencyDashboardTitle": "Renovate Dashboard 🤖",
   "rebaseWhen": "conflicted",
+  "statusCheckNames": {
+    "minimumReleaseAge": null
+  },
   "packageRules": [
     {
       "description": "Automerge non-major updates",
