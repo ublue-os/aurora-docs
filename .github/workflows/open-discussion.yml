@@ -4,7 +4,7 @@ name: Open Discussion on New Blog Post
 # the Announcements category of ublue-os/aurora for each newly added blog
 # post. The Giscus widget on the post is mapped to that discussion by the
 # SHA-1 hash of the post slug in the discussion body. See GISCUS_SETUP.md
-# for the token this needs and how to backfill older posts manually.
+# for the tokens this needs and how to backfill older posts manually.
 
 on:
   workflow_run:
@@ -41,12 +41,38 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
 
+      - name: Check for aurorabot app credentials
+        id: aurorabot
+        env:
+          APP_ID: ${{ secrets.AURORABOT_APP_ID }}
+        run: |
+          if [ -n "$APP_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The aurorabot app already handles backports in ublue-os/aurora, so
+      # prefer its installation token over a personal access token. It
+      # needs Discussions read/write permission on that repository. If the
+      # token cannot be created, fall back to the PAT below.
+      - name: Generate aurorabot token
+        id: app-token
+        if: steps.aurorabot.outputs.configured == 'true'
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AURORABOT_APP_ID }}
+          private-key: ${{ secrets.AURORABOT_PRIVATE_KEY }}
+          repositories: aurora
+          permission-discussions: write
+
       - name: Open discussions for new blog posts
         env:
           # Token with Discussions read/write on ublue-os/aurora. The
           # default GITHUB_TOKEN cannot create discussions in another
-          # repository. Without this secret the script skips gracefully.
-          GH_TOKEN: ${{ secrets.AURORA_DISCUSSIONS_TOKEN }}
+          # repository. Without a token the script skips gracefully.
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.AURORA_DISCUSSIONS_TOKEN }}
           REPO_TOKEN: ${{ github.token }}
           WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
           INPUT_BLOG_FILE: ${{ inputs.blog_file }}

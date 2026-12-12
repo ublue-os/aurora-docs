@@ -53,21 +53,33 @@ need a maintainer with admin access to that repository:
    `ublue-os/aurora`, so visitors can comment and react through the
    widget.
 
-2. Create a fine-grained personal access token scoped to
-   `ublue-os/aurora` only, with **Discussions: read and write**
-   permission, and store it as the `AURORA_DISCUSSIONS_TOKEN` repository
-   secret in `ublue-os/aurora-docs`
-   (Settings, Secrets and variables, Actions).
+2. Make a token with **Discussions: read and write** on
+   `ublue-os/aurora` available to the workflow. The default
+   `GITHUB_TOKEN` of a workflow can only write to the repository the
+   workflow runs in, which is why a separate token is needed to create
+   discussions in `ublue-os/aurora`. The workflow tries these in order:
 
-   The default `GITHUB_TOKEN` of a workflow can only write to the
-   repository the workflow runs in, which is why a separate token is
-   needed to create discussions in `ublue-os/aurora`. Until the secret
-   is set, the workflow logs that it is skipping and finishes
-   successfully; nothing breaks, discussions are just created lazily by
-   Giscus on first comment as described above.
+   - The **aurorabot** GitHub App already installed on
+     `ublue-os/aurora` (it also handles the backport PRs): grant it
+     Discussions read/write permission and store its credentials as the
+     `AURORABOT_APP_ID` and `AURORABOT_PRIVATE_KEY` repository secrets
+     in `ublue-os/aurora-docs`. This is the preferred option, since no
+     personal access token is involved.
+   - A fine-grained personal access token scoped to `ublue-os/aurora`
+     only, with **Discussions: read and write** permission, stored as
+     the `AURORA_DISCUSSIONS_TOKEN` repository secret in
+     `ublue-os/aurora-docs` (Settings, Secrets and variables, Actions).
 
-A GitHub App installation token scoped to `ublue-os/aurora` can replace
-the personal access token later if one becomes available.
+   Until one of them is configured, the workflow logs that it is
+   skipping and finishes successfully; nothing breaks, discussions are
+   just created lazily by Giscus on first comment as described above.
+
+## Not a duplicate of the Mastodon announcement
+
+`pages.yml` already posts an announcement to Mastodon when a new blog
+post is merged. That job announces the post on social media; this
+feature opens a GitHub Discussion under the post so readers can comment.
+They write to different places and do not replace each other.
 
 ## Writing a new post
 

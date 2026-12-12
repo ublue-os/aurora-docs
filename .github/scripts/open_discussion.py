@@ -8,10 +8,11 @@ comment widget on the post finds this discussion instead of opening a new
 one.
 
 Creating discussions in another repository cannot use the default
-GITHUB_TOKEN, so this script expects the AURORA_DISCUSSIONS_TOKEN secret
-(see GISCUS_SETUP.md). Without it the script exits successfully without
-doing anything, so forks and a not-yet-configured repository stay green;
-blog readers can still open the discussion by leaving the first comment.
+GITHUB_TOKEN, so GH_TOKEN must carry the aurorabot app token or the
+AURORA_DISCUSSIONS_TOKEN secret (see GISCUS_SETUP.md). Without one the
+script exits successfully without doing anything, so forks and a
+not-yet-configured repository stay green; blog readers can still open
+the discussion by leaving the first comment.
 """
 
 import hashlib
@@ -263,8 +264,9 @@ def create_discussion(title, slug):
 def main():
     if not os.environ.get("GH_TOKEN"):
         print(
-            "AURORA_DISCUSSIONS_TOKEN is not set - skipping discussion "
-            "creation. See GISCUS_SETUP.md."
+            "No discussions token is available (aurorabot app or "
+            "AURORA_DISCUSSIONS_TOKEN) - skipping discussion creation. "
+            "See GISCUS_SETUP.md."
         )
         return 0
 
