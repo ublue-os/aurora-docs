@@ -6,6 +6,7 @@ authors:
   - inffy
   - renner0e
   - niklas
+comments: false
 ---
 
 # Stargazer 8 - Aurora 45 available (Aurora Fall 2026 Update)

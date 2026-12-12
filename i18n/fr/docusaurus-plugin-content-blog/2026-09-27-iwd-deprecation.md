@@ -4,6 +4,7 @@ slug: deprecating-iwd
 description: Note d'obsolescence d'IWD et version bêta de Fedora 45.
 authors:
   - inffy
+comments: false
 ---
 
 Bonjour les _stargazers_,

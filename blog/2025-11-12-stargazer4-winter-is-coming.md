@@ -3,6 +3,7 @@ title: Stargazer 4 - Winter is coming (and F43 hits stable)
 description: Stable F43 builds
 slug: stargazer-4
 authors: inffy
+comments: false
 ---
 
 ![stargazer4-banner](https://github.com/user-attachments/assets/f36f5e8e-2b5d-4ef1-bb97-97da0d62e185)
