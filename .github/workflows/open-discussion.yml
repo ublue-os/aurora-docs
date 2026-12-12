@@ -1,0 +1,53 @@
+name: Open Discussion on New Blog Post
+
+# Runs after the site is deployed, then creates a matching discussion in
+# the Announcements category of ublue-os/aurora for each newly added blog
+# post. The Giscus widget on the post is mapped to that discussion by the
+# SHA-1 hash of the post slug in the discussion body. See GISCUS_SETUP.md
+# for the token this needs and how to backfill older posts manually.
+
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      blog_file:
+        description: "Single blog file to process, e.g. blog/2026-01-01-my-post.md (empty processes every post)"
+        required: false
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: open-discussion
+  cancel-in-progress: false
+
+jobs:
+  open-discussion:
+    name: Create GitHub Discussion for new blog posts
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Open discussions for new blog posts
+        env:
+          # Token with Discussions read/write on ublue-os/aurora. The
+          # default GITHUB_TOKEN cannot create discussions in another
+          # repository. Without this secret the script skips gracefully.
+          GH_TOKEN: ${{ secrets.AURORA_DISCUSSIONS_TOKEN }}
+          REPO_TOKEN: ${{ github.token }}
+          WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
+          INPUT_BLOG_FILE: ${{ inputs.blog_file }}
+        run: python3 .github/scripts/open_discussion.py
