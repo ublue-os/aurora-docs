@@ -3,6 +3,7 @@ title: Stargazer 4 - L’hiver arrive (et F43 passe en stable)
 description: Images stables basées sur F43
 slug: stargazer-4
 authors: inffy
+comments: false
 ---
 
 ![Bannière de Stargazer 4](https://github.com/user-attachments/assets/f36f5e8e-2b5d-4ef1-bb97-97da0d62e185)

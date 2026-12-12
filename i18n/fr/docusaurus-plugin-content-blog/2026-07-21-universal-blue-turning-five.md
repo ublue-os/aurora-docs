@@ -4,6 +4,7 @@ description: Universal Blue fête ses cinq ans !
 slug: universal-blue-five
 authors:
   - niklas
+comments: false
 ---
 
 Bonjour les _stargazers_ !

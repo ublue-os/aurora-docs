@@ -5,6 +5,7 @@ slug: bug-rpmostree
 authors:
   - inffy
   - renner0e
+comments: false
 ---
 
 Bonjour les _stargazers_ !

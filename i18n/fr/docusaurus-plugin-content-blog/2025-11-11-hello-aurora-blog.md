@@ -3,6 +3,7 @@ title: Bienvenue sur le blog Aurora
 description: Le premier article de ce blog !
 slug: hello-aurora-blog
 authors: niklas
+comments: false
 ---
 
 Bonjour les _stargazers_, bienvenue dans ce premier article du blog Aurora ! De belles nouveautés vous attendent.

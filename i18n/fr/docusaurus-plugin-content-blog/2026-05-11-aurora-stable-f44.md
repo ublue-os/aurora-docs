@@ -4,6 +4,7 @@ slug: aurora-stable-f44
 description: Aurora:stable passe sur F44
 authors:
   - inffy
+comments: false
 ---
 
 Bonjour les _stargazers_,

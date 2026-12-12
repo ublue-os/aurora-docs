@@ -3,6 +3,7 @@ title: Removing freeipa-client from Aurora
 description: We are removing freeipa-client from Aurora due to SELinux issues.
 slug: removing-freeipa
 authors: niklas
+comments: false
 ---
 
 Hello Stargazers!

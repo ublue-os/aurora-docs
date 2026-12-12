@@ -3,6 +3,7 @@ title: Retrait de freeipa-client d’Aurora
 description: Nous retirons freeipa-client d’Aurora en raison de problèmes liés à SELinux.
 slug: removing-freeipa
 authors: niklas
+comments: false
 ---
 
 Bonjour les _stargazers_ !
