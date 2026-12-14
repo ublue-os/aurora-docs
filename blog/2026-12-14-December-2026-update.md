@@ -1,0 +1,90 @@
+---
+title: "Small December 2026 update - package changes, ISOs"
+slug: small-dec26-update
+description: Small December 2026 update
+authors:
+  - inffy
+  - renner0e
+comments: false
+---
+
+Hey Stargazers,
+
+Just a small update now that we're already in December and the Holidays are approaching.
+
+We have made a couple changes to our ISOs and there's a small package change coming in January.
+
+<!-- truncate -->
+
+## ISOs now based on Fedora 45
+
+Our ISOs were updated a while ago and are now based on the newest `stable` release, which runs on Fedora 45.
+
+This means you get a more up-to-date installation and don't need to download a huge update right after installing.
+
+### zstd compression for new installs
+
+We have also (re-)enabled zstd compression for BTRFS by default. This has been off by default because of a [long standing bug in Anaconda](https://bugzilla.redhat.com/show_bug.cgi?id=2332319), but we have now implemented a workaround that sets it back on. This is only enabled on new installs.
+
+If you are already on Aurora you can enable it by using [this](https://discussion.fedoraproject.org/t/root-mount-options-are-ignored-in-fedora-atomic-desktops-42-and-later/148562#p-394299-workarounds-4) workaround.
+
+### Bootc
+
+The installer now uses `bootc` to install Aurora. This is a 'behind the scenes' change and won't really look anything different.
+
+### Memtest86+
+
+Also added to the ISOs is [Memtest86+](https://memtest.org/) as a boot entry in Grub. Currently this requires that you turn Secure Boot off in your BIOS/UEFI or else you won't be able to boot into it. Small info about it on our [docs](https://docs.getaurora.dev/guides/install-guide#memtest86-information).
+
+![memtest86+](/img/blog/memtest86.png)
+
+## Optional Update notifications
+
+We have also implemented (thanks [bashilias](https://github.com/bashilias) again for working on this!) notifications when a new image update has been made ready for a reboot. This is an opt-in setting and you can enable the notifications by running `ujust toggle-update-notification`.
+
+Next time `uupd` updates your image in the background you will get a notification that tells you there is a new update available and asks you to reboot.
+
+## Kate will be a Flatpak
+
+In January we will be making a change to Kate, KDE's advanced text editor.
+
+Kate is currently part of the image and installed as an RPM. At the end of January we will remove the RPM version and switch to the [Flatpak](https://flathub.org/en/apps/org.kde.kate) version.
+
+Right now both Kate and KWrite are on the image as RPMs, which is a little redundant. KWrite is a "normal" text editor, while Kate is a much more versatile editor aimed at programmers.
+
+[bashilias](https://github.com/bashilias) has already opened a [PR](https://github.com/get-aurora-dev/common/pull/341) for the change, and we will merge it sometime near the end of January. You can follow the PR on GitHub or subscribe to it to get notified when it's merged.
+
+Once the PR is merged, you can install Kate from Bazaar. It will also be installed by default when you rebase to the `dx` image and install the `dx` Flatpaks when prompted by `ujust devmode`.
+
+## Easy Anticheat v2 released
+
+Epic [released](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) its Easy Antichat v2 and at the same time brought Fortnite for linux as a beta.
+
+Aurora (and all uBlue variants - like Bazzite) is ready to go from day one. Thanks to Bazzite developer [tapoxi](https://github.com/tedohayer) we have a nice ujust recipe that checks your PCs settings for the EACv2 requirements.
+
+Run `ujust check-anticheat` and the script will check the requirements. It will also give you the necessary commands that you will need to run to make the settings changes. You will need secureboot to be ON and few kernel args need to be added.
+
+![check-anticheat ujust](/img/blog/check-anticheat.png)
+
+The script can also set those arguments for you. After you have run the script and you see some lines marked as FAIL, run `ujust check-anticheat --set-kargs`. After it has run, reboot your computer and once back in, run the check again and you should have all the lines marked as PASS.
+
+Find little more info on our [documentation](https://docs.getaurora.dev/guides/gaming#anti-cheat-support).
+
+## Wallpaper Competition
+
+Announced on the Discord but also to have it here in the blog post, we have a wallpaper competition running until the end of 2026. To get more information about the price and how to enter, please join the discord over at [discord.getaurora.dev](https://discord.getaurora.dev).
+
+## Over 3000 stargazers
+
+Also a small milestone to announce. Our [countme](https://github.com/ublue-os/countme) shows that there are now over 3200 weekly devices using Aurora. We thank everyone that has put their trust on us, and installed Aurora on their devices.
+
+![Aurora growth](/img/blog/growth-aurora-dec26.png)
+
+## 1000 Discord Users
+
+We also recently crossed the threshold of 1000 Users on our Community Discord Server, at not even 1 year old. If you want to join the awesome community, you can use the link above to get in, free of charge of course. ;D
+
+This is everything for now. Enjoy the rest of your 2026, rest in your holidays and we'll see each other in 2027. Happy Holidays! (And don't forget, maybe you can spot Santa on Christmas by gazing at the stars.)
+
+Happy holidays,
+~ The Aurora team
