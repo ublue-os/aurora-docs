@@ -60,7 +60,7 @@ Once the PR is merged, you can install Kate from Bazaar. It will also be install
 
 Epic [released](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) its Easy Antichat v2 and at the same time brought Fortnite for linux as a beta.
 
-Aurora (and all uBlue variants - like Bazzite) is ready to go from day one. Thanks to Bazzite developer [tapoxi](https://github.com/tedohayer) we have a nice ujust recipe that checks your PCs settings for the EACv2 requirements.
+Aurora (other Universal Blue images - like Bazzite) is ready to go from day one. Thanks to Bazzite developer [tapoxi](https://github.com/tedohayer) we have a nice ujust recipe that checks your PCs settings for the EACv2 requirements.
 
 Run `ujust check-anticheat` and the script will check the requirements. It will also give you the necessary commands that you will need to run to make the settings changes. You will need secureboot to be ON and few kernel args need to be added.
 
@@ -76,7 +76,7 @@ Announced on the Discord but also to have it here in the blog post, we have a wa
 
 ## Over 3000 stargazers
 
-Also a small milestone to announce. Our [countme](https://github.com/ublue-os/countme) shows that there are now over 3200 weekly devices using Aurora. We thank everyone that has put their trust on us, and installed Aurora on their devices.
+Also a small milestone to announce. Our [countme](https://github.com/ublue-os/countme) shows that there are now over 3200 weekly devices using Aurora. We thank everyone that has put their trust in us. I hope you all have as much fun using Aurora as we have making it :).
 
 ![Aurora growth](/img/blog/growth-aurora-dec26.png)
 
