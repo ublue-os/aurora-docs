@@ -41,7 +41,7 @@ Ces inconvénients incluent :
 
 ::::tip
 
-Astuce : conservez vos propres tâches et alias dans `~/.Justfile` ; ils sont également pratiques à placer à la racine de vos projets pour automatiser les tâches courantes. Consultez cet exemple issu de [Fedora Kinoite](https://gitlab.com/fedora/ostree/ci-test/-/blob/main/justfile?ref_type=heads).
+Astuce : conservez vos propres tâches et alias dans `~/.Justfile` ; ils sont également pratiques à placer à la racine de vos projets pour automatiser les tâches courantes. Consultez cet exemple issu de [Fedora Remix Preview](https://forge.fedoraproject.org/atomic-desktops/remix-preview/src/branch/main/justfile.ci).
 
 ::::
 

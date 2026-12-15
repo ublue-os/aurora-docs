@@ -36,7 +36,7 @@ Les mises à jour du système sont basées sur des images et automatiques. Les a
   - `libratbagd` pour [Solaar](https://flathub.org/apps/io.github.pwr_solaar.solaar)
   - [rclone](https://rclone.org/) et [restic](https://restic.net/) inclus
   - `zsh` et `fish` inclus (en option)
-- Construit sur les [images Kinoite Bootc](https://gitlab.com/fedora/ostree/ci-test)
+- Construit sur les [images Fedora Remix Preview]((https://forge.fedoraproject.org/atomic-desktops/remix-preview)
 - Règles udev supplémentaires pour les manettes de jeu et [autres périphériques](https://github.com/projectbluefin/common) incluses dès l'installation
 - Codecs multimédia inclus
 - Désactivation du collage au clic du milieu

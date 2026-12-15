@@ -36,7 +36,7 @@ System updates are image-based and automatic. Applications are logically separat
   - `libratbagd` for [Solaar](https://flathub.org/apps/io.github.pwr_solaar.solaar)
   - [rclone](https://rclone.org/) and [restic](https://restic.net/) included
   - `zsh` and `fish` included (optional)
-- Built on top of [Kinoite Bootc Images](https://gitlab.com/fedora/ostree/ci-test)
+- Built on top of [Fedora Remix bootc images](https://forge.fedoraproject.org/atomic-desktops/remix-preview)
 - Extra udev rules for game controllers and [other devices](https://github.com/projectbluefin/common) included out of the box
 - Multimedia codecs included
 - Disable clipboard paste on middle-click
