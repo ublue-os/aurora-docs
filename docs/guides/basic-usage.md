@@ -41,7 +41,7 @@ These downsides include:
 
 :::tip
 
-Pro tip, keep your own tasks and aliases in `~/.Justfile`, and they are also handy to put in the root of your project files to automate common tasks, check out this example from [Fedora Kinoite](https://gitlab.com/fedora/ostree/ci-test/-/blob/main/justfile?ref_type=heads).
+Pro tip, keep your own tasks and aliases in `~/.Justfile`, and they are also handy to put in the root of your project files to automate common tasks, check out this example from [Fedora Remix Preview](https://forge.fedoraproject.org/atomic-desktops/remix-preview/src/branch/main/justfile.ci).
 
 :::
 
