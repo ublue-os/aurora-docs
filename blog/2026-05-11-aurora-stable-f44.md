@@ -4,6 +4,7 @@ slug: aurora-stable-f44
 description: Aurora:stable now on F44
 authors:
   - inffy
+comments: false
 ---
 
 Hey Stargazers,

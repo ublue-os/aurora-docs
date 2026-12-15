@@ -7,6 +7,7 @@ authors:
   - renner0e
   - niklas
   - ledif
+comments: false
 ---
 
 Hey Stargazers,
