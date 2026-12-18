@@ -1,7 +1,7 @@
 [Container]
 ContainerName=aurora-docs
 Exec=bash -c 'npm i . && npm run build && npm run serve'
-Image=docker.io/library/node:latest@sha256:70abf790b2a5d932cc4533b4cfedf86934c15d174271d089eb6aadfda9abaa92
+Image=docker.io/library/node:latest@sha256:f7efbd697621b9f37c18767f5e02f116b2301818fb967b56ee7c049fa5d64be4
 Network=host
 PublishPort=3000:3000
 Volume=%h/path/to/aurora-docs/repo:/srv/docs:Z
