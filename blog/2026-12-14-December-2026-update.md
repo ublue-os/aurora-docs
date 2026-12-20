@@ -71,9 +71,11 @@ The script can also set those arguments for you. After you have run the script a
 Find little more info on our [documentation](https://docs.getaurora.dev/guides/gaming#anti-cheat-support).
 
 ## Other changes coming
+
 There are few othher changes coming somewhere during end of this year and/or start of the next year.
 
 ### `latest` stream will be going away
+
 Our `latest` stream used to be the place where all the new changes landed first. But nowadays it sits in a weird place because we introduced the `testing` stream a while back. So we have decided to retire the `latest` stream going forward.
 
 The `latest` stream is already removed from our `rebase-helper` tool so that new users don't end up rebasing to it. Once we move with the retiring, we will link the `latest` stream to `stable` so you won't be left without updates, you will just get them weekly.
@@ -83,6 +85,7 @@ The `latest` stream is already removed from our `rebase-helper` tool so that new
 If you want the newest changes when they happen, you can switch to the `testing` stream. It will be build daily (multiple times) when we make changes. It's a good way for users to help with development by reporting possible bugs and issues. Even if the name suggests, it's not going to be unstable (most of us have run it daily on our machines anyway), it will just have a the newest kernel faster for example.
 
 ### A new graphical updater
+
 We will also be bringing a new graphical updater tool to Aurora. This [tool](https://github.com/rfrench3/bazzite-updater) has been in use on Bazzite for a while now and it has been really great. The tool will handle lot of other things than just updates, it will have support for rebasing, changelogs and more.
 
 Once this tool is implemented, we will also remove the rebasing tool from the KDE System settings panel.
