@@ -4,6 +4,7 @@ slug: deprecating-iwd
 description: Fedora 45 beta and IWD deprecation notice.
 authors:
   - inffy
+comments: false
 ---
 
 Hello stargazers,

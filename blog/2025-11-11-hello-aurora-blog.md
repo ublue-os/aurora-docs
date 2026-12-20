@@ -3,6 +3,7 @@ title: Welcome to the Aurora Blog
 description: The first post on this blog!
 slug: hello-aurora-blog
 authors: niklas
+comments: false
 ---
 
 Hello stargazers, welcome to this first post on the Aurora Blog!! Exciting things to follow.

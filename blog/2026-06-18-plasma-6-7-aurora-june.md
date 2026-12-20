@@ -5,6 +5,7 @@ slug: june26-update
 authors:
   - inffy
   - renner0e
+comments: false
 ---
 
 Hey Stargazers,

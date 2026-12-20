@@ -3,6 +3,7 @@ title: Backend changes - flatpak support in brew and some other changes
 description: Consolidating our builds
 slug: consolidation
 authors: inffy
+comments: false
 ---
 
 Just a quick update on the last few weeks. We have continued to streamline our build pipeline and today we have mostly finished the biggest parts of the work.

@@ -5,6 +5,7 @@ description: Retiring stable-daily images
 authors:
   - inffy
   - renner0e
+comments: false
 ---
 
 Hello stargazers,

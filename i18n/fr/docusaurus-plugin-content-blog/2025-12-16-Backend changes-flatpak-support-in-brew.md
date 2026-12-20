@@ -3,6 +3,7 @@ title: Changements en coulisses - prise en charge de Flatpak dans Brew et autres
 description: Consolidation de nos constructions d’images
 slug: consolidation
 authors: inffy
+comments: false
 ---
 
 Voici un rapide point sur ces dernières semaines. Nous avons continué à simplifier notre chaîne de construction et, aujourd’hui, les principaux chantiers sont presque terminés.
