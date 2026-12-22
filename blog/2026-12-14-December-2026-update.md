@@ -1,5 +1,5 @@
 ---
-title: "Small December 2026 update - package changes, ISOs"
+title: "Small December 2026 update - ISOs, Kate, upcoming changes to testing"
 slug: small-dec26-update
 description: Small December 2026 update
 authors:
