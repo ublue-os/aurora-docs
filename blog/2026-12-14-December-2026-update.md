@@ -107,4 +107,7 @@ We also recently crossed the threshold of 1000 Users on our Community Discord Se
 This is everything for now. Enjoy the rest of your 2026, rest in your holidays and we'll see each other in 2027. Happy Holidays! (And don't forget, maybe you can spot Santa on Christmas by gazing at the stars.)
 
 Happy holidays,
+
 ~ The Aurora team
+
+[Discussion Link](https://github.com/ublue-os/aurora/discussions/3502)
