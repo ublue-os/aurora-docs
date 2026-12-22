@@ -98,7 +98,7 @@ Announced on the Discord but also to have it here in the blog post, we have a wa
 
 Also a small milestone to announce. Our [countme](https://github.com/ublue-os/countme) shows that there are now over 3200 weekly devices using Aurora. We thank everyone that has put their trust in us. I hope you all have as much fun using Aurora as we have making it :).
 
-![Aurora growth](/img/blog/growth-aurora-dec26.png)
+![Aurora growth](/img/blog/growth_aurora-dec26.png)
 
 ## 1000 Discord Users
 
