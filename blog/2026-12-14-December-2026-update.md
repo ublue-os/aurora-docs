@@ -12,15 +12,9 @@ Hey Stargazers,
 
 Just a small update now that we're already in December and the Holidays are approaching.
 
-We have made a couple changes to our ISOs and there's a small package change coming in January.
-
 <!-- truncate -->
 
-## ISOs now based on Fedora 45
-
-Our ISOs were updated a while ago and are now based on the newest `stable` release, which runs on Fedora 45.
-
-This means you get a more up-to-date installation and don't need to download a huge update right after installing.
+## Installation media changes
 
 ### zstd compression for new installs
 
@@ -34,15 +28,27 @@ The installer now uses `bootc` to install Aurora. This is a 'behind the scenes' 
 
 ### Memtest86+
 
-Also added to the ISOs is [Memtest86+](https://memtest.org/) as a boot entry in Grub. Currently this requires that you turn Secure Boot off in your BIOS/UEFI or else you won't be able to boot into it. Small info about it on our [docs](https://docs.getaurora.dev/guides/install-guide#memtest86-information).
+[Memtest86+](https://memtest.org/) in now available in the Grub bootloader menu. Currently this requires that you turn Secure Boot off in your BIOS/UEFI or else you won't be able to boot into it. Small info about it on our [docs](https://docs.getaurora.dev/guides/install-guide#memtest86-information).
 
 ![memtest86+](/img/blog/memtest86.png)
 
+## Easy Anticheat v2 released
+
+Epic [released](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) its Easy Anticheat v2 and at the same time brought Fortnite for linux as a beta.
+
+Aurora (other Universal Blue images - like Bazzite) is ready to go from day one. Thanks to Bazzite developer [tapoxi](https://github.com/tedohayer) we have a nice ujust recipe that checks your PCs settings for the EACv2 requirements. So whatever instructions you find online regarding Easy Anticheat and Bazzite, the same things apply to Aurora.
+
+Run `ujust check-anticheat` and the script will check the requirements. It will also give you the necessary commands that you will need to run to make the settings changes. You will need secureboot to be ON and few kernel args need to be added.
+
+![check-anticheat ujust](/img/blog/check-anticheat.png)
+
+The script can also set those arguments for you. After you have run the script and you see some lines marked as FAIL, run `ujust check-anticheat --set-kargs`. After it has run, reboot your computer and once back in, run the check again and you should have all the lines marked as PASS.
+
+Find little more info on our [documentation](https://docs.getaurora.dev/guides/gaming#anti-cheat-support).
+
 ## Optional Update notifications
 
-We have also implemented (thanks [bashilias](https://github.com/bashilias) again for working on this!) notifications when a new image update has been made ready for a reboot. This is an opt-in setting and you can enable the notifications by running `ujust toggle-update-notification`.
-
-Next time `uupd` updates your image in the background you will get a notification that tells you there is a new update available and asks you to reboot.
+We have also implemented (thanks [bashilias](https://github.com/bashilias) again for working on this!) notifications when a new image update has been made ready for a reboot. This is an opt-in setting and you can enable the notifications by running `ujust toggle-update-notification`. This was a request that some users had for a long time.
 
 ## Kate will be a Flatpak
 
@@ -56,39 +62,33 @@ Right now both Kate and KWrite are on the image as RPMs, which is a little redun
 
 Once the PR is merged, you can install Kate from Bazaar. It will also be installed by default when you rebase to the `dx` image and install the `dx` Flatpaks when prompted by `ujust devmode`.
 
-## Easy Anticheat v2 released
+## Upcoming changes already in `testing`
 
-Epic [released](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) its Easy Antichat v2 and at the same time brought Fortnite for linux as a beta.
+There are few other changes coming somewhere during end of this year and/or start of the next year, depending on when things are ready.
 
-Aurora (other Universal Blue images - like Bazzite) is ready to go from day one. Thanks to Bazzite developer [tapoxi](https://github.com/tedohayer) we have a nice ujust recipe that checks your PCs settings for the EACv2 requirements.
-
-Run `ujust check-anticheat` and the script will check the requirements. It will also give you the necessary commands that you will need to run to make the settings changes. You will need secureboot to be ON and few kernel args need to be added.
-
-![check-anticheat ujust](/img/blog/check-anticheat.png)
-
-The script can also set those arguments for you. After you have run the script and you see some lines marked as FAIL, run `ujust check-anticheat --set-kargs`. After it has run, reboot your computer and once back in, run the check again and you should have all the lines marked as PASS.
-
-Find little more info on our [documentation](https://docs.getaurora.dev/guides/gaming#anti-cheat-support).
-
-## Other changes coming
-
-There are few othher changes coming somewhere during end of this year and/or start of the next year.
-
-### `latest` stream will be going away
-
-Our `latest` stream used to be the place where all the new changes landed first. But nowadays it sits in a weird place because we introduced the `testing` stream a while back. So we have decided to retire the `latest` stream going forward.
-
-The `latest` stream is already removed from our `rebase-helper` tool so that new users don't end up rebasing to it. Once we move with the retiring, we will link the `latest` stream to `stable` so you won't be left without updates, you will just get them weekly.
-
-[renner](https://github.com/renner0e) is also making a tiny background service that will inform you (weekly) if you are still on the `latest` stream.
-
-If you want the newest changes when they happen, you can switch to the `testing` stream. It will be build daily (multiple times) when we make changes. It's a good way for users to help with development by reporting possible bugs and issues. Even if the name suggests, it's not going to be unstable (most of us have run it daily on our machines anyway), it will just have a the newest kernel faster for example.
+If you want to try them out earlier, then please switch to `testing` via `ujust rebase-helper` and leave feedback on Github and Discord.
 
 ### A new graphical updater
 
-We will also be bringing a new graphical updater tool to Aurora. This [tool](https://github.com/rfrench3/bazzite-updater) has been in use on Bazzite for a while now and it has been really great. The tool will handle lot of other things than just updates, it will have support for rebasing, changelogs and more.
+We will also be bringing a new graphical updater tool to Aurora. This [application](https://github.com/rfrench3/bazzite-updater) has been in use on Bazzite for a while now and it has been really great. The tool will handle other things as well like for switching to older versions of Aurora, changelogs and more.
 
-Once this tool is implemented, we will also remove the rebasing tool from the KDE System settings panel.
+The old "Aurora Preferences" System Settings page is now no longer needed, so it will be removed.
+
+### Bazaar will install various IDEs on Aurora
+
+We have chosen to not expose various IDEs from Flathub in Bazaar in the past due to them being broken in various ways because they were not made in mind to work in sandboxed environments like Flatpak. Bazaar is now configured to install VSCode, and Jetbrains suite from homebrew instead.
+
+![bazaar-hooks](/img/blog/bazaar-hooks-vscode.png)
+
+### `latest` stream will be going away
+
+Our `latest` stream used to be the place where all the new changes landed first. But nowadays it sits in a weird place because we introduced the `testing` stream a while back and is more fit for this purpose. So we have decided to retire the `latest` stream going forward.
+
+Once we move with the retiring, we will link the `latest` stream to `stable` so you won't be left without system updates, you will just get them weekly instead. This requires no manual intervention, although we do recommend making a decision to switch to either `:stable` or `:testing` by switching to the proper image tag.
+
+Flatpak application updates will continue to work the same as they ever did.
+
+If you want the newest changes when they happen, you can switch to the `testing` stream. It will be published daily (likely multiple times) when we make changes. It's a good way for users to help with development by reporting possible bugs and issues. Even if the name suggests, it's not going to be unstable (most of us have run it daily on our machines anyway), it will just have a the newest kernel faster for example.
 
 ## Wallpaper Competition
 
