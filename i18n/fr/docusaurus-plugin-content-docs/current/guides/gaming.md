@@ -78,6 +78,42 @@ Lorsque vous utilisez à la fois Steam et Lutris :
    - Les titres de l'Epic Games Store
    - Amazon Games
 
+## Prise en charge de l'anti-cheat {#anti-cheat-support}
+
+### EACv2 d'Epic Games
+
+Epic Games a récemment [publié](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) la prise en charge d'EACv2 pour Linux, ce qui permet désormais de jouer à Fortnite, et à l'avenir à d'autres jeux EACv2, sous Linux. Certaines conditions doivent toutefois être remplies pour qu'EACv2 fonctionne correctement.
+
+Merci au contributeur de Bazzite [tapoxi](https://github.com/tedohayer), qui a créé une recette ujust simple permettant de vérifier que votre système satisfait les prérequis d'EACv2.
+
+Lancez simplement `ujust check-anticheat` et la recette analysera votre machine et vos réglages pour vous indiquer les problèmes éventuels ou les paramètres à modifier.
+
+![Recette check-anticheat](/img/software/check-anticheat.png)
+
+Si le contrôle signale des arguments de noyau manquants, vous pouvez exécuter `ujust check-anticheat --set-kargs` pour définir automatiquement les arguments requis. Pour les supprimer, exécutez `ujust check-anticheat --unset-kargs`.
+
+#### Utiliser les boutiques de jeux en Flatpak
+
+Si vous souhaitez lancer les jeux d'Epic via le Flatpak non officiel d'Epic Games Launcher ou avec Heroic Games Launcher, quelques étapes supplémentaires sont nécessaires. Nous recommandons Heroic Games Launcher, car il fonctionne (actuellement) bien mieux que le Flatpak non officiel d'Epic Games Launcher.
+
+**Pour activer :**
+
+1. Téléchargez le service EAC Linux.
+
+2. Ouvrez un terminal à l'emplacement où vous l'avez téléchargé
+
+3. Exécutez chmod +x easyanticheat_eos_setup
+
+4. Exécutez sudo ./easyanticheat_eos_setup install standalone
+
+**Pour annuler :**
+
+1. Exécutez sudo ./easyanticheat_eos_setup uninstall standalone
+
+### AppImage officiel
+
+Epic propose également un AppImage officiel pour Linux. L'AppImage nécessite uniquement de configurer les arguments du noyau ; vous pouvez l'installer via Gear Lever par exemple, puis simplement le lancer.
+
 ## Dépannage des problèmes courants {#troubleshooting-common-issues}
 
 ### Problèmes de performances {#performance-issues}
