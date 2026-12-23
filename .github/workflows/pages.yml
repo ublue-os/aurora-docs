@@ -86,7 +86,9 @@ jobs:
           fi
           {
             echo 'text<<EOF'
-            echo "New Aurora blog post: $title"
+            echo "New Aurora blog post:"
+            echo
+            echo "$title"
             echo
             echo "https://docs.getaurora.dev/blog/$slug"
             echo 'EOF'
