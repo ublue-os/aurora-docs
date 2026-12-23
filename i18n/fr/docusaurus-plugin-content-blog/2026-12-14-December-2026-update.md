@@ -8,7 +8,7 @@ authors:
 comments: false
 ---
 
-Salut les Stargazers,
+Salut les *Stargazers*,
 
 Juste une petite mise à jour maintenant que nous sommes déjà en décembre et que les fêtes approchent.
 
@@ -18,9 +18,9 @@ Juste une petite mise à jour maintenant que nous sommes déjà en décembre et 
 
 ### Compression zstd pour les nouvelles installations
 
-Nous avons également (ré)activé la compression zstd pour BTRFS par défaut. Elle était désactivée par défaut en raison d'un [bug de longue date dans Anaconda](https://bugzilla.redhat.com/show_bug.cgi?id=2332319), mais nous avons maintenant implémenté une solution de contournement qui la réactive. Ceci n'est activé que sur les nouvelles installations.
+Nous avons également (ré)activé la compression zstd pour BTRFS par défaut. Elle était désactivée par défaut en raison d'un [bug de longue date dans Anaconda](https://bugzilla.redhat.com/show_bug.cgi?id=2332319), mais nous avons maintenant implémenté un paliatif qui la réactive. Ceci n'est activé que sur les nouvelles installations.
 
-Si vous êtes déjà sur Aurora, vous pouvez l'activer en utilisant [cette](https://discussion.fedoraproject.org/t/root-mount-options-are-ignored-in-fedora-atomic-desktops-42-and-later/148562#p-394299-workarounds-4) solution de contournement.
+Si vous êtes déjà sur Aurora, vous pouvez l'activer en utilisant [ce paliatif](https://discussion.fedoraproject.org/t/root-mount-options-are-ignored-in-fedora-atomic-desktops-42-and-later/148562#p-394299-workarounds-4).
 
 ### Bootc
 
