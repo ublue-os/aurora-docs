@@ -8,7 +8,7 @@ authors:
 comments: false
 ---
 
-Salut les *Stargazers*,
+Salut les _Stargazers_,
 
 Juste une petite mise à jour maintenant que nous sommes déjà en décembre et que les fêtes approchent.
 
