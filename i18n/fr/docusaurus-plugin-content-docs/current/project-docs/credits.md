@@ -7,13 +7,9 @@ description: Les personnes derrière Aurora.
 
 - [Niklas Haiden](https://github.com/NiHaiden)
 - [Adam Fidel](https://github.com/ledif)
-- [Vishwas Parpattegar](https://github.com/RealVishy)
 - [Juha Uotila](https://github.com/inffy)
 - [renner](https://github.com/renner0e)
 - [dreamyukii](https://github.com/dreamyukii)
-- [James Reilly](https://github.com/hanthor)
-
-Je tiens à remercier tout particulièrement [Chandeleer](https://ko-fi.com/chandeleer), qui crée nos superbes fonds d’écran et autres illustrations. Vous pouvez le soutenir en faisant un don sur Ko-fi.
 
 Consultez la liste complète des [contributeurs d’Aurora](https://github.com/ublue-os/aurora/graphs/contributors).
 

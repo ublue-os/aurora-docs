@@ -45,7 +45,7 @@ Le `Justfile` à la racine du dépôt sert à construire les images. Voici quelq
 
 | Commande                                                          | Description                                                      |
 | ----------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `just build`                                                      | Utilise par défaut `latest` et main                              |
+| `just build`                                                      | Utilise par défaut `testing` et main                             |
 | `just build --image aurora-dx`                                    | Construit Aurora DX                                              |
 | `just build --image aurora-dx --tag testing --flavor nvidia-open` | Construit la version `testing` `nvidia-open` d'Aurora DX         |
 | `just build --tag stable --flavor nvidia-open`                    | Construit la version `nvidia-open` de la branche stable d'Aurora |

@@ -34,15 +34,3 @@ Aurora est construit avec et sur [Universal Blue](https://universal-blue.org), q
 Voici le logo et le logotype d’Aurora. La variante blanche du logo est disponible [ici](/img/aurora-logo-white.svg).
 
 Delphic Melody (`@furtivetardigrade` sur Discord) et `@zandrro` ont créé ce logo avec les conseils et les indications de nombreux membres du serveur Discord d’Universal Blue.
-
-### Mascotte {#mascot}
-
-La mascotte officielle d’Aurora est Scope, créée par [Chandeleer](https://ko-fi.com/chandeleer).
-
-![Mascotte d’Aurora](/img/aurora_mascot.png)
-
-### Fond d’écran {#wallpaper}
-
-Voici le fond d’écran principal utilisé dans toutes les variantes d’Aurora, créé par [Chandeleer](https://ko-fi.com/chandeleer).
-
-![Fond d’écran d’Aurora](/img/aurora_wallpaper.png)
