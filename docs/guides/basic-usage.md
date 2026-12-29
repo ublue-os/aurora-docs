@@ -59,7 +59,6 @@ Aurora includes curated CLI tools shared as Brewfiles. These commands install cu
 | Command                        | Description                                                                                                                                                                                                       |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ujust update`                 | Manually update the system, flatpaks, and brew formulas                                                                                                                                                           |
-| `ujust toggle-updates`         | Enable or disable automatic system updates                                                                                                                                                                        |
 | `ujust changelogs`             | Show the changelogs for each package since the last update                                                                                                                                                        |
 | `ujust bios`                   | Reboot the PC and enter the BIOS/UEFI. Useful for running dual boot systems from independent disks                                                                                                                |
 | `ujust bios-info`              | Display BIOS/UEFI information (manufacturer, product name, version, release date)                                                                                                                                 |
@@ -99,26 +98,40 @@ Note that generally speaking Aurora tries to keep the system Justfiles finely sc
 
 ## Updates
 
-System updates and applications are automatically updated on a daily schedule. You can change the update channel in the system settings under the "Aurora Preferences" category.
+System updates and applications are automatically updated on a daily schedule. Use the **System Updater** application to update manually, read changelogs, or change the update channel.
 
 ### Rolling back bad system upgrades
 
-If a regression occurs during a system update, then you can rollback to the last deployment.
+If an update causes a regression, you can temporarily switch to an older, dated build of Aurora:
 
+1. Open **System Updater** and go to **Rebase Helper**
+2. Expand your image and select **Fetch all tags**
+3. Pick a dated `stable` or `testing` tag, confirm, and restart (for example stable-45.20261222)
+4. Confirm the rollback
+
+![System Updater](/img/system-updater.png)
+
+You can also do this in the terminal with `ujust rebase-helper`.
+
+:::warning
+
+Dated builds do not receive any system updates, including security fixes. Switch back to the `stable`/`testing` tag once the issue is resolved.
+
+:::
+
+Flatpaks and Homebrew packages keep updating while you are on a dated build.
+
+If you are on a limited data plan, set the connection to metered in the network settings. Automatic updates are skipped on metered connections.
+
+If you previously turned off automatic updates with `ujust toggle-updates`, turn them back on with:
+
+```bash
+sudo systemctl enable --now uupd.timer
 ```
-rpm-ostree rollback
-```
 
-#### Rebasing to specific Aurora images
+### Switching to a different image
 
-> **Note**: System updates are paused when you rebase to an older image until you rebase back to `:stable` update channel.
+The Rebase Helper can also be used for:
 
-Use the `rebase-helper` tool to rebase for the following reasons:
-
-- Switching to an older Aurora build temporarily
-- Swapping to a different update channel
+- Swapping to a different [update channel](/guides/release-streams)
 - Hardware changes that require switching to or moving away from a hardware specific image (like an image preinstalled with Nvidia drivers)
-
-```
-ujust rebase-helper
-```
