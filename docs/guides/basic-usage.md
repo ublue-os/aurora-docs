@@ -107,11 +107,10 @@ If an update causes a regression, you can temporarily switch to an older, dated 
 1. Open **System Updater** and go to **Rebase Helper**
 2. Expand your image and select **Fetch all tags**
 3. Pick a dated `stable` or `testing` tag, confirm, and restart (for example stable-45.20261222)
-4. Confirm the rollback
 
 ![System Updater](/img/system-updater.png)
 
-You can also do this in the terminal with `ujust rebase-helper`.
+You can also do this in the terminal with `ujust rebase-helper`. Or rollback to your previous deployment with `sudo bootc rollback`.
 
 :::warning
 
