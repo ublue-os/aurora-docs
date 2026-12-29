@@ -122,6 +122,8 @@ Flatpaks and Homebrew packages keep updating while you are on a dated build.
 
 If you are on a limited data plan, set the connection to metered in the network settings. Automatic updates are skipped on metered connections.
 
+![Metered connection](/img/metered.png)
+
 If you previously turned off automatic updates with `ujust toggle-updates`, turn them back on with:
 
 ```bash
