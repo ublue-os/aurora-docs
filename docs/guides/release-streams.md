@@ -31,7 +31,7 @@ Aurora provides two release streams with different characteristics:
 | ----------------------- | ----------- | --------------------- |
 | **Target Users**        | Production  | Enthusiasts & Testers |
 | **System Updates**      | Weekly      | Daily / As built      |
-| **Application Updates** | Twice a day | Twice a day           |
+| **Application Updates** | Daily       | Daily                 |
 | **Kernel**              | Gated       | Not-gated             |
 
 The major difference between stable and testing is the kernel cadence and when they do a major upgrade. Testing will upgrade to the next major Fedora release as soon as it is available and builds daily. Stable will upgrade when CoreOS does its userspace upgrade, which is usually a few weeks afterwards, and builds weekly. If needed, stable will also be built in the following situations:
