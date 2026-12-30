@@ -245,9 +245,7 @@ nvidia-ml-py3
 
 **Steam Configuration:**
 
-- Enable Hardware Accelerated GPU Scheduling in Windows (if dual-booting)
 - Use Steam Big Picture mode for controller support
-- Configure Steam In-Home Streaming settings
 
 **Reduce Input Lag:**
 
