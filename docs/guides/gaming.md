@@ -132,6 +132,7 @@ Epic also provides an official AppImage for Linux. The AppImage only needs you t
 
 - Games are stored in their respective platform directories
 - Steam: `~/.var/app/com.valvesoftware.Steam/data/Steam`
+  - Windows games often keep their saves and settings in their [Proton prefix](https://github.com/ValveSoftware/Proton/wiki/Proton-FAQ#how-does-proton-manage-wine-prefixes), `steamapps/compatdata/<app-id>/pfx`, in the Steam library that holds the game. This [path converter](https://steamvaults.org/tools/proton-path-converter) works out the full path from the Windows one (choose Linux (Flatpak)).
 - Lutris: Games can be installed in custom locations
 
 ## Community Support
