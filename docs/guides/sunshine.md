@@ -14,7 +14,13 @@ Sunshine is an open-source, self-hosted alternative to NVIDIA GameStream that wo
 - Access your desktop remotely for productivity tasks
 - Use any Moonlight-compatible client for streaming
 
-Sunshine is included by default in Aurora and provides a web-based configuration interface for easy setup.
+Sunshine is available as an optional Flatpak on Aurora and provides a web-based configuration interface for easy setup.
+
+:::info Upgrading from the built-in version
+
+Sunshine used to be included in the Aurora image. If you used that version, see [Moving from the Built-in Version](#moving-from-the-built-in-version).
+
+:::
 
 ## Prerequisites
 
@@ -39,27 +45,24 @@ Sunshine is included by default in Aurora and provides a web-based configuration
 
 - VCE 1.0 or higher for basic streaming
 - VCE 3.1 or higher recommended for 4K
-- VCE 3.4 or higher for HDR
 
 **Intel GPUs:**
 
 - VAAPI-compatible on Linux
 - Skylake or newer with QuickSync for Windows compatibility
 - HD Graphics 510+ for 4K
-- HD Graphics 730+ for HDR
 
 **NVIDIA GPUs:**
 
 - NVENC-enabled cards
 - GTX 1080+ for 4K on Windows
 - RTX 2000 series+ for 4K on Linux
-- GTX 10-series+ for HDR
 
 ## Getting Started
 
 ### Initial Setup with ujust
 
-Aurora provides a convenient setup command to configure Sunshine with optimal settings:
+Aurora provides a setup command to install and enable Sunshine:
 
 ```bash
 ujust setup-sunshine
@@ -67,10 +70,30 @@ ujust setup-sunshine
 
 This command will:
 
-- Configure Sunshine with recommended settings for Aurora
-- Set up proper firewall rules
-- Enable the Sunshine service
-- Provide initial configuration guidance
+- Install the Sunshine Flatpak from Flathub
+- Set up the Sunshine user service and the permissions needed for virtual input devices such as gamepads
+- Enable and start the Sunshine service
+
+You will be asked to authenticate as an administrator during setup, possibly more than once.
+
+If you installed Sunshine from Bazaar instead, run `ujust setup-sunshine enable` to finish the setup.
+
+### Moving from the Built-in Version
+
+If you used the version of Sunshine that was included in the Aurora image, switch to the Flatpak with:
+
+```bash
+ujust setup-sunshine enable
+```
+
+Run this at the machine itself rather than over a stream, as Sunshine is restarted and you need to authenticate.
+
+The first time the Flatpak starts, it copies your existing settings from `~/.config/sunshine/` to its [new location](#configuration-files) and deletes the old folder. Back up the old folder first if you want to keep a copy. If you added your own applications, update their commands as described in [Adding Applications](#adding-applications).
+
+### Flatpak Limitations
+
+- KMS capture is not supported
+- HDR streaming is not available, as Sunshine requires KMS capture for HDR on Linux
 
 ### Installing Moonlight Client
 
@@ -92,11 +115,13 @@ You'll need a Moonlight client on the device you want to stream to:
 
 2. **Access Sunshine Web UI**:
 
+   Open `https://localhost:47990` in your web browser, or run:
+
    ```bash
-   # After running setup-sunshine, or if Sunshine is running by default
-   # Open your web browser and go to:
-   # https://localhost:47990
+   ujust setup-sunshine portal
    ```
+
+   Your browser will warn about the self-signed certificate, which is expected.
 
 3. **Create Admin Account**:
    - On first access, you'll be prompted to create an admin username and password
@@ -118,7 +143,7 @@ Access the Sunshine web interface at `https://localhost:47990` to configure:
 - Output resolution (1080p, 1440p, 4K)
 - Framerate (30, 60, 120 FPS)
 - Bitrate settings
-- HDR support (if hardware supports it)
+- HDR support (not available with the Flatpak, see [Flatpak Limitations](#flatpak-limitations))
 
 **Audio Settings:**
 
@@ -147,40 +172,45 @@ Access the Sunshine web interface at `https://localhost:47990` to configure:
    - **Working Directory**: Application folder
    - **Image Path**: Optional icon for the app
 
+The Flatpak runs in a sandbox, so commands that run on your system must start with `flatpak-spawn --host`.
+
 **Example Game Configuration:**
 
 ```
 Name: Steam Big Picture
-Command: flatpak run com.valvesoftware.Steam steam://open/bigpicture
-Working Directory: /home/username
+Command: flatpak-spawn --host flatpak run com.valvesoftware.Steam steam://open/bigpicture
+Working Directory: /home/YourUserName
 ```
 
 **Example Desktop Configuration:**
 
 ```
 Name: Desktop
-Command: /usr/bin/plasma-desktop
-Working Directory: /home/username
+Command: (leave empty)
 ```
 
 ### Firewall Configuration
 
-If you used `ujust setup-sunshine`, the firewall configuration is handled automatically. Otherwise, Sunshine requires certain ports to be open:
+`ujust setup-sunshine` does not change your firewall. If clients cannot connect, make sure these ports are open:
 
 ```bash
 # Allow Sunshine through firewall
+sudo firewall-cmd --permanent --add-port=47984/tcp
 sudo firewall-cmd --permanent --add-port=47989/tcp
 sudo firewall-cmd --permanent --add-port=47990/tcp
 sudo firewall-cmd --permanent --add-port=48010/tcp
+sudo firewall-cmd --permanent --add-port=47998-48000/udp
 sudo firewall-cmd --reload
 ```
 
 For systems using UFW:
 
 ```bash
+sudo ufw allow 47984/tcp
 sudo ufw allow 47989/tcp
 sudo ufw allow 47990/tcp
 sudo ufw allow 48010/tcp
+sudo ufw allow 47998:48000/udp
 ```
 
 ## Client Setup and Pairing
@@ -188,13 +218,13 @@ sudo ufw allow 48010/tcp
 ### Pairing a New Device
 
 1. **Start Sunshine**: Ensure Sunshine is running on Aurora
-2. **Get Pairing PIN**:
-   - Access the web UI at `https://localhost:47990`
-   - Go to "Pin" section to generate a pairing PIN
-3. **Add Host in Moonlight**:
+2. **Add Host in Moonlight**:
    - Open Moonlight on your client device
    - Add host using your Aurora IP address
-   - Enter the pairing PIN when prompted
+   - Select the host, and Moonlight will show a pairing PIN
+3. **Enter the PIN in Sunshine**:
+   - Access the web UI at `https://localhost:47990`
+   - Go to the "PIN" section and enter the PIN shown by Moonlight
 
 ### Finding Your IP Address
 
@@ -260,30 +290,36 @@ nvidia-ml-py3
 
 ### Sunshine Service Control
 
-For initial setup, use the Aurora convenience command:
+For initial setup:
 
 ```bash
-# Complete setup including service enablement
-ujust setup-sunshine
+# Install Sunshine and enable the service
+ujust setup-sunshine enable
+
+# Disable the service
+ujust setup-sunshine disable
+
+# Disable the service and uninstall Sunshine, keeping your settings
+ujust setup-sunshine uninstall
 ```
 
 For manual service management:
 
 ```bash
 # Check Sunshine status
-systemctl --user status sunshine
+systemctl --user status app-dev.lizardbyte.app.Sunshine.service
 
 # Start Sunshine
-systemctl --user start sunshine
+systemctl --user start app-dev.lizardbyte.app.Sunshine.service
 
 # Stop Sunshine
-systemctl --user stop sunshine
+systemctl --user stop app-dev.lizardbyte.app.Sunshine.service
 
 # Enable automatic startup
-systemctl --user enable sunshine
+systemctl --user enable app-dev.lizardbyte.app.Sunshine.service
 
 # Disable automatic startup
-systemctl --user disable sunshine
+systemctl --user disable app-dev.lizardbyte.app.Sunshine.service
 ```
 
 ### Configuration Files
@@ -291,20 +327,21 @@ systemctl --user disable sunshine
 Sunshine configuration is stored in:
 
 ```
-~/.config/sunshine/
-├── sunshine.conf    # Main configuration
-├── apps.json       # Application definitions
-└── credentials.json # Authentication data
+~/.var/app/dev.lizardbyte.app.Sunshine/config/sunshine/
+├── sunshine.conf       # Main configuration
+├── apps.json           # Application definitions
+├── sunshine_state.json # Web UI login and paired devices
+└── credentials/        # Certificates
 ```
 
 ### Viewing Logs
 
 ```bash
 # View real-time logs
-journalctl --user -f -u sunshine
+journalctl --user -f -u app-dev.lizardbyte.app.Sunshine.service
 
 # View recent logs
-journalctl --user -u sunshine --since "1 hour ago"
+journalctl --user -u app-dev.lizardbyte.app.Sunshine.service --since "1 hour ago"
 ```
 
 ## Troubleshooting
@@ -313,9 +350,9 @@ journalctl --user -u sunshine --since "1 hour ago"
 
 **Cannot Connect to Web UI:**
 
-- Verify Sunshine is running: `systemctl --user status sunshine`
+- Verify Sunshine is running: `systemctl --user status app-dev.lizardbyte.app.Sunshine.service`
 - Check firewall settings
-- Try accessing via `http://localhost:47990` instead of https
+- Make sure the address starts with `https://`, as plain `http://` does not work
 
 **Client Cannot Find Host:**
 
@@ -374,7 +411,7 @@ journalctl --user -u sunshine --since "1 hour ago"
 
 ```bash
 # Collect detailed logs for troubleshooting
-journalctl --user -u sunshine > sunshine_logs.txt
+journalctl --user -u app-dev.lizardbyte.app.Sunshine.service > sunshine_logs.txt
 ```
 
 **Community Support:**
@@ -392,7 +429,7 @@ journalctl --user -u sunshine > sunshine_logs.txt
 ```json
 {
   "name": "Custom Game",
-  "cmd": "/path/to/game/executable",
+  "cmd": "flatpak-spawn --host /path/to/game/executable",
   "working-dir": "/path/to/game/",
   "image-path": "/path/to/icon.png"
 }
@@ -435,7 +472,7 @@ For systems with multiple GPUs:
 
 - **Use Strong Passwords**: For both Aurora user account and Sunshine admin
 - **Network Isolation**: Consider separate network for streaming if needed
-- **Regular Updates**: Keep Sunshine updated through system updates
+- **Regular Updates**: Sunshine is updated along with your other Flatpaks. Run `ujust setup-sunshine enable` after an update to refresh its device permissions
 - **Access Control**: Monitor which devices are paired
 
 ### Performance
@@ -451,11 +488,3 @@ For systems with multiple GPUs:
 - **Multiple Profiles**: Set up different quality profiles for different devices
 - **Controller Setup**: Ensure controllers work well on target devices
 - **Backup Configuration**: Save working configurations
-
-## Conclusion
-
-Sunshine provides excellent game streaming capabilities on Aurora, allowing you to enjoy your games anywhere in your home or remotely. With proper setup and optimization, you can achieve near-native gaming performance on various devices.
-
-The combination of Aurora's stability and Sunshine's flexibility makes for a powerful streaming solution that rivals commercial alternatives while giving you complete control over your setup.
-
-For the best experience, start with a wired network connection and gradually optimize settings based on your specific hardware and network conditions.
