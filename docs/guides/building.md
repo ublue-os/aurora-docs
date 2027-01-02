@@ -51,7 +51,7 @@ The `Justfile` at the root of the repo is used to build the images, here are som
 | `just build --tag stable --flavor nvidia-open`                    | Builds `nvidia-open` version of the Aurora stable branch |
 
 - Images: `aurora`,`aurora-dx`
-- Tags: `stable`,`latest`,`testing`
+- Tags: `stable`,`testing`
 - Flavors: `main`,`nvidia-open`
 
 We recommend you to prefix sudo with these build commands.
